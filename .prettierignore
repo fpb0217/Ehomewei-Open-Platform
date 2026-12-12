@@ -1,0 +1,9 @@
+public/
+tools/product-carousel/
+tools/glass-projection.js
+artifacts/
+dist/
+test-results/
+pnpm-lock.yaml
+src/styles/
+src/components/VisualFilters.vue

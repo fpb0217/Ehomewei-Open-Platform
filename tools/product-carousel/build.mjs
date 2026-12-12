@@ -2,8 +2,9 @@ import { createRequire } from 'node:module'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
-const site = fileURLToPath(new URL('../', import.meta.url))
-const product = resolve(process.argv[2] ?? resolve(site, '../LM_/DeskTop-Electron-App-Demo'))
+const site = fileURLToPath(new URL('../../', import.meta.url))
+if (!process.argv[2]) throw new Error('请显式提供客户端仓库路径')
+const product = resolve(process.argv[2])
 const display = resolve(product, 'apps/display')
 const desktop = resolve(product, 'apps/desktop/src/renderer/src')
 const requireFromDisplay = createRequire(resolve(display, 'package.json'))
@@ -33,12 +34,12 @@ await build({
     dedupe: []
   },
   build: {
-    outDir: resolve(site, 'assets/product-carousel'),
+    outDir: resolve(site, 'artifacts/product-carousel'),
     emptyOutDir: true,
     cssCodeSplit: false,
     assetsInlineLimit: 0,
     rollupOptions: {
-      input: resolve(site, 'product-carousel/index.js'),
+      input: resolve(site, 'tools/product-carousel/index.js'),
       output: {
         entryFileNames: 'carousel.js',
         assetFileNames: (asset) => asset.names.some((name) => name.endsWith('.css'))

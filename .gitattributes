@@ -1,0 +1,4 @@
+* text=auto eol=lf
+public/assets/** -text
+tools/product-carousel/** -text
+tools/glass-projection.js -text
