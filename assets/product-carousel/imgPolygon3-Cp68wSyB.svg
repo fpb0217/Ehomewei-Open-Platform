@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="108.067" height="161.424" viewBox="0 0 108.067 161.424" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Polygon 3" filter="url(#filter0_f_0_8)">
+<path d="M54.0334 40L68.0669 121.424H40L54.0334 40Z" fill="#BAFFD9"/>
+</g>
+<defs>
+<filter id="filter0_f_0_8" x="9.53674e-07" y="0" width="108.067" height="161.424" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="20" result="effect1_foregroundBlur_0_8"/>
+</filter>
+</defs>
+</svg>

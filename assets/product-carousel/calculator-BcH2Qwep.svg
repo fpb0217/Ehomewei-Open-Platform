@@ -1,0 +1,21 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="icon / &#232;&#174;&#161;&#231;&#174;&#151;&#229;&#153;&#168;">
+<mask id="stroke0_0_17" maskUnits="userSpaceOnUse" x="8" y="2" width="32" height="44" fill="black">
+<rect fill="white" x="8" y="2" width="32" height="44"/>
+<path d="M10 6C10 4.89543 10.8954 4 12 4H36C37.1046 4 38 4.89543 38 6V42C38 43.1046 37.1046 44 36 44H12C10.8954 44 10 43.1046 10 42V6Z"/>
+</mask>
+<path id="Vector" d="M10 6C10 4.89543 10.8954 4 12 4H36C37.1046 4 38 4.89543 38 6V42C38 43.1046 37.1046 44 36 44H12C10.8954 44 10 43.1046 10 42V6Z" stroke-width="4" stroke="white" stroke-opacity="0.8" mask="url(#stroke0_0_17)"/>
+<path id="Vector_2" d="M17 12H31" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white" stroke-opacity="0.8"/>
+<g id="Frame 2147240383">
+<path id="Vector_3" d="M17.5 24C18.3284 24 19 23.3284 19 22.5C19 21.6716 18.3284 21 17.5 21C16.6716 21 16 21.6716 16 22.5C16 23.3284 16.6716 24 17.5 24Z" fill="white" fill-opacity="0.8"/>
+<path id="Vector_4" d="M24.5 24C25.3284 24 26 23.3284 26 22.5C26 21.6716 25.3284 21 24.5 21C23.6716 21 23 21.6716 23 22.5C23 23.3284 23.6716 24 24.5 24Z" fill="white" fill-opacity="0.8"/>
+<path id="Vector_5" d="M31.5 24C32.3284 24 33 23.3284 33 22.5C33 21.6716 32.3284 21 31.5 21C30.6716 21 30 21.6716 30 22.5C30 23.3284 30.6716 24 31.5 24Z" fill="white" fill-opacity="0.8"/>
+<path id="Vector_6" d="M17.5 31C18.3284 31 19 30.3284 19 29.5C19 28.6716 18.3284 28 17.5 28C16.6716 28 16 28.6716 16 29.5C16 30.3284 16.6716 31 17.5 31Z" fill="white" fill-opacity="0.8"/>
+<path id="Vector_7" d="M24.5 31C25.3284 31 26 30.3284 26 29.5C26 28.6716 25.3284 28 24.5 28C23.6716 28 23 28.6716 23 29.5C23 30.3284 23.6716 31 24.5 31Z" fill="white" fill-opacity="0.8"/>
+<path id="Vector_8" d="M17.5 38C18.3284 38 19 37.3284 19 36.5C19 35.6716 18.3284 35 17.5 35C16.6716 35 16 35.6716 16 36.5C16 37.3284 16.6716 38 17.5 38Z" fill="white" fill-opacity="0.8"/>
+<path id="Vector_9" d="M24.5 38C25.3284 38 26 37.3284 26 36.5C26 35.6716 25.3284 35 24.5 35C23.6716 35 23 35.6716 23 36.5C23 37.3284 23.6716 38 24.5 38Z" fill="white" fill-opacity="0.8"/>
+<rect id="Rectangle 1329131554" x="30" y="28" width="3" height="3" rx="1.5" fill="white" fill-opacity="0.8"/>
+</g>
+<rect id="Rectangle 1329131554_2" x="30" y="35" width="3" height="3" rx="1.5" fill="white" fill-opacity="0.8"/>
+</g>
+</svg>

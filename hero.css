@@ -1,0 +1,9 @@
+#n5130-31853,.mobile .intro{background:#000}
+.mobile .intro{position:relative;isolation:isolate}
+.hero-fluid{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:blur(var(--scroll-blur,0px));animation:hero-fluid-enter 1.8s ease-out both}
+.mobile .hero-fluid{z-index:-1}
+#n5130-31853::after,#n5130-31853>.carousel::after{display:none}
+.carousel-track-clip{position:absolute;inset:0 4px;overflow:hidden}
+.carousel-edge-fade{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
+@keyframes hero-fluid-enter{from{opacity:0;filter:blur(20px)}to{opacity:1;filter:blur(var(--scroll-blur,0px))}}
+@media(prefers-reduced-motion:reduce){.hero-fluid{animation:none;filter:none}}

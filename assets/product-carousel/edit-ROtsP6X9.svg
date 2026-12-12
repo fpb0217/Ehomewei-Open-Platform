@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="38.5" height="36.6999" viewBox="0 0 38.5 36.6999" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 415">
+<path id="Vector" d="M30.05 1.25H8.45C4.47355 1.25 1.25 4.47355 1.25 8.45C1.25 12.4265 4.47355 15.65 8.45 15.65H30.05C34.0265 15.65 37.25 12.4265 37.25 8.45C37.25 4.47355 34.0265 1.25 30.05 1.25Z" stroke-width="2.5" stroke-linejoin="round" stroke="white" stroke-opacity="0.8"/>
+<path id="Vector_2" d="M30.05 21.0499H8.45C4.47355 21.0499 1.25 24.2734 1.25 28.2499C1.25 32.2264 4.47355 35.4499 8.45 35.4499H30.05C34.0265 35.4499 37.25 32.2264 37.25 28.2499C37.25 24.2734 34.0265 21.0499 30.05 21.0499Z" stroke-width="2.5" stroke-linejoin="round" stroke="white" stroke-opacity="0.8"/>
+<mask id="stroke0_0_494" maskUnits="userSpaceOnUse" x="26.2479" y="4.6499" width="8" height="8" fill="black">
+<rect fill="white" x="26.2479" y="4.6499" width="8" height="8"/>
+<path d="M30.0479 10.2499C31.042 10.2499 31.8479 9.44404 31.8479 8.4499C31.8479 7.45576 31.042 6.6499 30.0479 6.6499C29.0538 6.6499 28.2479 7.45576 28.2479 8.4499C28.2479 9.44404 29.0538 10.2499 30.0479 10.2499Z"/>
+</mask>
+<path id="Vector_3" d="M30.0479 10.2499C31.042 10.2499 31.8479 9.44404 31.8479 8.4499C31.8479 7.45576 31.042 6.6499 30.0479 6.6499C29.0538 6.6499 28.2479 7.45576 28.2479 8.4499C28.2479 9.44404 29.0538 10.2499 30.0479 10.2499Z" stroke-width="4" stroke-linejoin="round" stroke="white" stroke-opacity="0.8" mask="url(#stroke0_0_494)"/>
+<mask id="stroke1_0_494" maskUnits="userSpaceOnUse" x="4.65036" y="24.45" width="8" height="8" fill="black">
+<rect fill="white" x="4.65036" y="24.45" width="8" height="8"/>
+<path d="M8.45036 30.05C9.4445 30.05 10.2504 29.2441 10.2504 28.25C10.2504 27.2558 9.4445 26.45 8.45036 26.45C7.45622 26.45 6.65036 27.2558 6.65036 28.25C6.65036 29.2441 7.45622 30.05 8.45036 30.05Z"/>
+</mask>
+<path id="Vector_4" d="M8.45036 30.05C9.4445 30.05 10.2504 29.2441 10.2504 28.25C10.2504 27.2558 9.4445 26.45 8.45036 26.45C7.45622 26.45 6.65036 27.2558 6.65036 28.25C6.65036 29.2441 7.45622 30.05 8.45036 30.05Z" stroke-width="4" stroke-linejoin="round" stroke="white" stroke-opacity="0.8" mask="url(#stroke1_0_494)"/>
+</g>
+</svg>

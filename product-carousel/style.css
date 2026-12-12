@@ -1,0 +1,40 @@
+.product-cards {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: #fff;
+  font: 400 14px 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  user-select: none;
+}
+
+.product-cards *,
+.product-cards *::before,
+.product-cards *::after {
+  box-sizing: border-box;
+}
+
+.product-cards button,
+.product-cards input,
+.product-cards textarea {
+  font-family: inherit;
+}
+
+/* Fit only the product's greeting bubble into the homepage tile. */
+.product-assistant-preview {
+  zoom: 2;
+}
+.product-assistant-preview .ai-assistant-card {
+  height: 36px;
+}
+.product-assistant-preview .ai-assistant-card > :not(.ai-assistant-card__bubble) {
+  display: none;
+}
+.product-assistant-preview .ai-assistant-card__bubble {
+  top: 0;
+}
+.product-slider-preview {
+  zoom: 1.2;
+}
+.product-slider-preview button {
+  touch-action: none;
+}
