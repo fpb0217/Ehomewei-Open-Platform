@@ -12,6 +12,10 @@ export async function pianoReference(page, root) {
   )
   await card.evaluate(async (el) => {
     el.classList.add('example--stacked')
+    const controls = el.closest('main').querySelector('.control-demo').closest('.feature')
+    const surface = getComputedStyle(controls)
+    el.style.backgroundColor = surface.backgroundColor
+    el.style.boxShadow = surface.boxShadow
     const title = el.querySelector('h3')
     title.textContent = '模拟钢琴'
     title.style.alignSelf = 'center'

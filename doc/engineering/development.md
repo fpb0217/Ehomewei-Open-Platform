@@ -27,6 +27,8 @@
 
 示例区仅展示模拟钢琴，使用 `stacked` 布局。标题行右侧放复制与下载按钮，下方依次显示提示词和完整预览。桌面端按固定坐标布局，增减示例时需同步调整示例区高度、页脚位置和 `.stage` 高度。
 
+钢琴卡片与提示词面板在 `src/styles/website-layout.css` 中共用半透明底色和内描边。视觉测试通过 `tests/visual/piano.mjs` 从原版对照页同一布局的“系统控制能力”卡片读取这两项样式。调整外观时，在桌面和移动端确认页面光晕能透过卡片，且提示词仍清晰可读。
+
 模拟钢琴使用制作目录中的 `work/original.zip`（1.0.0，四格），原样复制为 `public/downloads/DIY_piano.zip`。按包内 `manifest.json` 的 `preview` 字段取出 `tray.jpg`，原样保存为 `public/assets/examples/DIY_piano.jpg`。页面只加载静态图，按需请求 ZIP。更新时核对版本、图片尺寸、原包和图片的 SHA-256（见 `tests/unit/site.spec.ts`），同步更新 `src/services/downloads.ts` 和 `tests/e2e/home.spec.ts` 中的版本。若文案或布局有意变更，核对 `tests/visual/piano.mjs` 中的对照页和[视觉验收](../design/baseline.md)中的预期差异。
 
 在桌面和移动布局下点击“下载组件 ZIP”，确认浏览器直接接管下载，文件名为 `DIY_piano.zip`。浏览器可以按个人设置询问保存位置。自动化测试检查下载地址、建议文件名和实际文件内容。
