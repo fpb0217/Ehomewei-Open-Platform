@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { readFile } from 'node:fs/promises'
 test.beforeEach(async ({ page, browserName }, info) => {
   const errors: string[] = []
   // Windows WebKit emits this once on the unmodified page when crossing 700px.
@@ -37,17 +38,31 @@ test('desktop, breakpoint and mobile actions', async ({ page }) => {
     }),
   )
   await page.goto('/')
-  await expect(page.locator('[data-action=download]')).toHaveCount(7)
-  await expect(page.locator('[data-action=copy]')).toHaveCount(6)
+  const original = process.env.ORIGINAL === '1'
+  await expect(page.locator('[data-action=download]')).toHaveCount(original ? 7 : 5)
+  await expect(page.locator('[data-action=copy]')).toHaveCount(original ? 6 : 4)
   await expect(page.locator('[data-action=setup]')).toHaveCount(2)
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 })
     const root = page.locator(width > 700 ? '.stage' : '.mobile')
+    if (!original) {
+      await expect(root.locator('.example h3')).toHaveText(['模拟钢琴'])
+    }
     await expect(root.locator('.product-carousel-mount')).toHaveCount(2)
     await root.locator('.hero-setup').click()
     await expect(page.locator(width > 700 ? '#n5130-34164' : '#mobile-setup')).toBeInViewport()
     await expect(page.locator('.site-nav')).toHaveClass(/is-scrolled/)
     for (const button of await page.locator('[data-action=download]:visible').all()) {
+      if (!original && (await button.getAttribute('data-resource')) === 'example-1') {
+        const pending = page.waitForEvent('download')
+        await button.click()
+        const file = await pending
+        expect(file.url()).toBe(new URL('/downloads/DIY_piano.zip?v=1.0.0', page.url()).href)
+        expect(file.suggestedFilename()).toBe('DIY_piano.zip')
+        const bytes = await readFile(await file.path())
+        expect(bytes.equals(await readFile('public/downloads/DIY_piano.zip'))).toBe(true)
+        continue
+      }
       await button.click()
       await expect(page.locator('.toast')).toHaveText('下载文件待提供')
       await expect(page.locator('.toast')).toBeVisible()

@@ -5,7 +5,7 @@ import { useActions } from '../composables/useActions'
 const { copy, requestDownload } = useActions()
 </script>
 <template>
-  <article class="example">
+  <article class="example" :class="{ 'example--stacked': example.layout === 'stacked' }">
     <div class="example-preview"><img :src="example.preview" :alt="example.alt" /></div>
     <div class="example-detail">
       <h3>{{ example.title }}</h3>

@@ -3,6 +3,7 @@ import { PNG } from 'pngjs'
 import { mkdirSync, unlinkSync, writeFileSync, existsSync, readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import { baseline, serve } from '../../tools/baseline.mjs'
+import { pianoReference } from './piano.mjs'
 const record = process.argv.includes('--record')
 const sizes = [
   [1440, 900],
@@ -64,6 +65,13 @@ async function capture(name, width, height, port) {
     await document.fonts.ready
   })
   await page.waitForTimeout(600)
+  if (name === 'reference') {
+    const saved = base + '/original/' + width + '.png'
+    if (existsSync(saved)) {
+      compare(width, readFileSync(saved), await page.screenshot({ fullPage: true }), dir)
+    }
+    await pianoReference(page, root)
+  }
   const metrics = await page
     .locator(
       root + ' :is(section,h1,h2,h3,.carousel,.example,.site-footer,.feature,button,.prompt-body)',
@@ -115,19 +123,14 @@ function compare(width, ref, png, dir) {
 }
 try {
   for (const [w, h] of sizes) {
-    const file = base + '/original/' + w + '.png'
-    const saved = existsSync(file) && !record
-    const ref = saved
-      ? readFileSync(file)
-      : await capture(record ? 'original' : 'reference', w, h, original.address().port)
+    const ref = await capture(record ? 'original' : 'reference', w, h, original.address().port)
     if (record) {
       console.log('original', w)
       continue
     }
     const actual = await capture('current', w, h, site.address().port)
     const metrics = (folder) => readFileSync(base + '/' + folder + '/' + w + '.json', 'utf8')
-    if (metrics(saved ? 'original' : 'reference') !== metrics('current'))
-      errors.push(w + ' metrics')
+    if (metrics('reference') !== metrics('current')) errors.push(w + ' metrics')
     compare(w, ref, actual, base + '/current')
   }
   assert.deepEqual(errors, [])

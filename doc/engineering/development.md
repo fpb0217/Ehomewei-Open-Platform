@@ -1,6 +1,6 @@
 # 开发与内容维护
 
-工程依赖由 pnpm-lock.yaml 锁定。静态资源放在 public/assets，路径相对站点根目录。保留原版 CSS 选择器优先级，未经视觉对照不要合并两套布局。公共交互放在 composables 或 services，展示组件使用 script setup 和严格类型。
+工程依赖由 pnpm-lock.yaml 锁定。图片和字体放在 `public/assets`，可下载的 ZIP 放在 `public/downloads`，路径相对站点根目录。保留原版 CSS 选择器优先级，未经视觉对照不要合并两套布局。公共交互放在 composables 或 services，展示组件使用 script setup 和严格类型。
 
 ## 内容修改
 
@@ -12,7 +12,15 @@
 | src/content/features.ts   | 四项能力的标题及说明，顺序与展示图对应  |
 | src/services/downloads.ts | 只维护核验过的资源地址                  |
 
-新增示例时使用唯一 ID，单独确认图片与提示词。当前示例沿用默认提示词，可按需独立赋值。正文和剪贴板读取同一字符串。工具包版本、网站 package 版本和客户端提交分别维护。修改内容后检查两端实际换行、复制值和下载目标。
+新增示例时使用唯一 ID，单独确认图片与提示词。正文和剪贴板读取同一字符串。工具包版本、网站 package 版本和客户端提交分别维护。修改内容后检查两端实际换行、复制值和下载目标。
+
+### 模拟钢琴
+
+示例区仅展示模拟钢琴，使用 `stacked` 布局。标题行右侧放复制与下载按钮，下方依次显示提示词和完整预览。桌面端按固定坐标布局，增减示例时需同步调整示例区高度、页脚位置和 `.stage` 高度。
+
+模拟钢琴使用制作目录中的 `work/original.zip`（1.0.0，四格），原样复制为 `public/downloads/DIY_piano.zip`。按包内 `manifest.json` 的 `preview` 字段取出 `tray.jpg`，原样保存为 `public/assets/examples/DIY_piano.jpg`。页面只加载静态图，按需请求 ZIP。更新时核对版本、图片尺寸、原包和图片的 SHA-256（见 `tests/unit/site.spec.ts`），同步更新 `src/services/downloads.ts` 和 `tests/e2e/home.spec.ts` 中的版本。若文案或布局有意变更，核对 `tests/visual/piano.mjs` 中的对照页和[视觉验收](../design/baseline.md)中的预期差异。
+
+在桌面和移动布局下点击“下载组件 ZIP”，确认浏览器直接接管下载，文件名为 `DIY_piano.zip`。浏览器可以按个人设置询问保存位置。自动化测试检查下载地址、建议文件名和实际文件内容。
 
 ## 质量检查
 

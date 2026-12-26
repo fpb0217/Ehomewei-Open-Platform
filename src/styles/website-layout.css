@@ -461,7 +461,7 @@
 .pill-white { --button-glow: rgb(17 17 17 / 12%); color: #111; background: #fff }
 .pill-dim { color: rgb(255 255 255 / 80%); background: rgb(255 255 255 / 8%) }
 
-#n5133-37 { left: 0; top: 4733px; width: 1920px; height: 2006px }
+#n5133-37 { left: 0; top: 4733px; width: 1920px; height: 1086px }
 .examples {
   display: grid;
   gap: 64px;
@@ -469,6 +469,7 @@
 .stage .examples { width: 1232px; margin: 100px auto }
 .examples h2 {
   margin: 0;
+  text-align: center;
   font: 500 36px/54px 'Montserrat', 'Noto Sans SC', sans-serif;
 }
 .example {
@@ -518,9 +519,37 @@
   gap: 16px;
   margin-top: 8px;
 }
-.examples-note { margin: 0; color: #acacb0; font-size: 16px; line-height: 24px }
 
-#n5133-73 { left: 320px; top: 6739px; width: 1280px; height: 178px }
+.example--stacked {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+}
+.example--stacked .example-detail {
+  order: -1;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto 1fr;
+}
+.example--stacked h3 { align-self: center }
+.example--stacked .example-actions {
+  grid-area: 1 / 2;
+  margin-top: 0;
+  flex-wrap: nowrap;
+}
+.example--stacked .example-prompt { grid-column: 1 / -1; align-content: center }
+.example--stacked .example-preview { aspect-ratio: auto; background: none }
+.example--stacked .example-preview img {
+  position: static;
+  display: block;
+  width: 100%;
+  aspect-ratio: auto 1856 / 656;
+}
+/* Match the original desktop slot above the absolutely positioned footer. */
+.stage .example--stacked {
+  height: 768px;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+#n5133-73 { left: 320px; top: 5819px; width: 1280px; height: 178px }
 .site-footer { border-top: 1px solid #26262d }
 .footer-row {
   width: min(100%, 1232px);
@@ -563,6 +592,12 @@
   .example-actions { gap: 8px; margin-top: 0 }
   .mobile .prompt-actions .pill, .mobile .example-actions .pill { padding: 10px 14px; font-size: 14px }
   .mobile .example-actions .pill-dim { background: rgb(255 255 255 / 8%); color: rgb(255 255 255 / 80%) }
+  .example--stacked .example-detail { column-gap: 8px }
+  .example--stacked .example-detail h3 { font-size: clamp(16px, 5vw, 21px) }
+  .mobile .example--stacked .example-detail .example-actions button.pill {
+    padding-inline: clamp(5px, 12vw - 35px, 19px);
+    font-size: clamp(11px, 3.33vw, 14px);
+  }
   .footer-row { display: flex; flex-wrap: wrap; column-gap: 16px; row-gap: 8px; margin: 0; font-size: 15px }
   .footer-row strong { font-size: 18px }
   .footer-legal { flex-basis: 100% }

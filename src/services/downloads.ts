@@ -1,11 +1,17 @@
 import type { Example } from '../content/examples'
 import type { toolkit } from '../content/toolkit'
 export type ResourceId = Example['id'] | typeof toolkit.id
-// Replace only verified entries when real files are approved.
-const downloads: Partial<Record<ResourceId, string>> = {}
+
+const downloads: Partial<Record<ResourceId, { name: string; version: string }>> = {
+  'example-1': { name: 'DIY_piano.zip', version: '1.0.0' },
+}
+
 export function download(resource: ResourceId) {
-  const url = downloads[resource]
-  if (!url) return '下载文件待提供'
-  window.location.assign(url)
+  const file = downloads[resource]
+  if (!file) return '下载文件待提供'
+  const link = document.createElement('a')
+  link.href = `/downloads/${file.name}?v=${file.version}`
+  link.download = file.name
+  link.click()
   return ''
 }

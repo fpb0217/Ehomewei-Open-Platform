@@ -2,7 +2,7 @@
 @font-face{font-family:'Montserrat';src:url('/assets/fonts/Montserrat.woff2') format('woff2');font-weight:100 900;font-display:swap}
 @font-face{font-family:'DM Sans';src:url('/assets/fonts/DM-Sans.woff2') format('woff2');font-weight:100 1000;font-display:swap}
 @font-face{font-family:'Noto Sans SC';src:url('/assets/fonts/Noto-Sans-SC.woff2') format('woff2');font-weight:100 900;font-display:swap}
-*{box-sizing:border-box}html{background:#000;color-scheme:dark;scroll-behavior:smooth;overflow-x:clip}body{margin:0;background:#000;color:white;font:18px 'Noto Sans SC','Microsoft YaHei',sans-serif}button{border:0;padding:0;color:inherit;font:inherit;cursor:pointer;background:transparent}button:focus-visible{outline:3px solid #80baff;outline-offset:3px}.stage{position:relative;width:1920px;height:6917px;margin:0 auto;isolation:isolate}.node{position:absolute;margin:0}.art{object-fit:fill;pointer-events:none}.feature{isolation:isolate;overflow:hidden}
+*{box-sizing:border-box}html{background:#000;color-scheme:dark;scroll-behavior:smooth;overflow-x:clip}body{margin:0;background:#000;color:white;font:18px 'Noto Sans SC','Microsoft YaHei',sans-serif}button{border:0;padding:0;color:inherit;font:inherit;cursor:pointer;background:transparent}button:focus-visible{outline:3px solid #80baff;outline-offset:3px}.stage{position:relative;width:1920px;height:5997px;margin:0 auto;isolation:isolate}.node{position:absolute;margin:0}.art{object-fit:fill;pointer-events:none}.feature{isolation:isolate;overflow:hidden}
 .feature>.node{z-index:1}
 .carousel{--card-scale:1.5;--track-base-scale:1;--row-base-height:328px;
   height:calc(var(--row-base-height)*var(--card-scale));overflow:hidden}
