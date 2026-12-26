@@ -46,26 +46,35 @@ test('desktop, breakpoint and mobile actions', async ({ page }) => {
     await page.setViewportSize({ width, height: 900 })
     const root = page.locator(width > 700 ? '.stage' : '.mobile')
     if (!original) {
+      await expect(root.locator('.toolkit-release span')).toHaveText(['V0.20.3', '12-25'])
       await expect(root.locator('.example h3')).toHaveText(['模拟钢琴'])
     }
     await expect(root.locator('.product-carousel-mount')).toHaveCount(2)
     await root.locator('.hero-setup').click()
     await expect(page.locator(width > 700 ? '#n5130-34164' : '#mobile-setup')).toBeInViewport()
     await expect(page.locator('.site-nav')).toHaveClass(/is-scrolled/)
-    for (const button of await page.locator('[data-action=download]:visible').all()) {
-      if (!original && (await button.getAttribute('data-resource')) === 'example-1') {
+    if (original) {
+      for (const button of await page.locator('[data-action=download]:visible').all()) {
+        await button.click()
+        await expect(page.locator('.toast')).toHaveText('下载文件待提供')
+        await expect(page.locator('.toast')).toBeVisible()
+      }
+    } else {
+      const kitButtons = page.getByRole('button', { name: '下载工具包', exact: true })
+      await expect(kitButtons).toHaveCount(2)
+      for (const [button, name, version] of [
+        [kitButtons.first(), 'Ehomewei-Card-Kit.zip', '0.20.3'],
+        [kitButtons.last(), 'Ehomewei-Card-Kit.zip', '0.20.3'],
+        [root.getByRole('button', { name: '下载组件 ZIP' }), 'DIY_piano.zip', '1.0.0'],
+      ] as const) {
         const pending = page.waitForEvent('download')
         await button.click()
         const file = await pending
-        expect(file.url()).toBe(new URL('/downloads/DIY_piano.zip?v=1.0.0', page.url()).href)
-        expect(file.suggestedFilename()).toBe('DIY_piano.zip')
+        expect(file.url()).toBe(new URL(`/downloads/${name}?v=${version}`, page.url()).href)
+        expect(file.suggestedFilename()).toBe(name)
         const bytes = await readFile(await file.path())
-        expect(bytes.equals(await readFile('public/downloads/DIY_piano.zip'))).toBe(true)
-        continue
+        expect(bytes.equals(await readFile('public/downloads/' + name))).toBe(true)
       }
-      await button.click()
-      await expect(page.locator('.toast')).toHaveText('下载文件待提供')
-      await expect(page.locator('.toast')).toBeVisible()
     }
     for (const button of await root.locator('[data-action=copy]').all()) {
       await button.click()

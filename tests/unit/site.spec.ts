@@ -6,15 +6,16 @@ import { examples } from '../../src/content/examples'
 import { defaultPrompt } from '../../src/content/prompts'
 import { toolkit } from '../../src/content/toolkit'
 import { features } from '../../src/content/features'
-import { download } from '../../src/services/downloads'
 const sha256 = (path: string) => createHash('sha256').update(readFileSync(path)).digest('hex')
 describe('layout', () => {
   it.each([390, 699, 700, 701, 1440, 1920, 2560])('preserves the original zoom at %i', (width) => {
     expect(scaleFor(width)).toBe(Math.min(width * 0.94, 1680) / 1920)
   })
 })
-it('keeps the toolkit download placeholder', () => {
-  expect(download(toolkit.id)).toBe('下载文件待提供')
+it('serves the original Ehomewei Card Kit 0.20.3 archive', () => {
+  expect(sha256('public/downloads/Ehomewei-Card-Kit.zip')).toBe(
+    'f90d77f568527714553d5a155e934c2c9474f797e7c0dddb5caed29905dc9ac3',
+  )
 })
 it('uses the original piano 1.0.0 package and its manifest preview', () => {
   expect(sha256('public/downloads/DIY_piano.zip')).toBe(

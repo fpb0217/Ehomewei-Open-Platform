@@ -23,8 +23,11 @@ try {
       .locator('#mobile-setup')
       .evaluate((el) => el.getBoundingClientRect().top < innerHeight),
   )
+  const pending = page.waitForEvent('download')
   await page.locator('.mobile .toolkit-download').tap()
-  assert.equal(await page.locator('.toast').innerText(), '下载文件待提供')
+  const file = await pending
+  assert.equal(file.suggestedFilename(), 'Ehomewei-Card-Kit.zip')
+  assert.equal(await file.failure(), null)
   await page.close()
   // Isolate the host application lifecycle from the document-scoped binary preview.
   const harness = await browser.newPage()

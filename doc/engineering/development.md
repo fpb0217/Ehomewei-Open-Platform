@@ -14,6 +14,14 @@
 
 新增示例时使用唯一 ID，单独确认图片与提示词。正文和剪贴板读取同一字符串。工具包版本、网站 package 版本和客户端提交分别维护。修改内容后检查两端实际换行、复制值和下载目标。
 
+### 工具包
+
+导航栏和“快速配置”共用 `toolkit` 下载配置。将原包保存到 `public/downloads/Ehomewei-Card-Kit.zip`。换包时读取包内 `ehomewei-custom-card/kit-info.json`，按以下步骤核对。
+
+1. 在 `src/content/toolkit.ts` 中将版本显示为 `V` 加 `kitVersion`，日期取 `exportedAt` 的月日（`MM-DD`）。在 `src/services/downloads.ts` 中用不带 `V` 的版本作为下载地址的缓存参数。
+2. 核验原包后，更新 `tests/unit/site.spec.ts` 中的 SHA-256、`tests/e2e/home.spec.ts` 中的下载和展示预期、`tests/visual/compare.mjs` 中的对照页文案。保留原版快照及哈希清单。
+3. 在桌面和移动布局下验证两个入口下载的文件名和内容。同步核对 README 和[发布前检查](release.md)中的版本与日期。
+
 ### 模拟钢琴
 
 示例区仅展示模拟钢琴，使用 `stacked` 布局。标题行右侧放复制与下载按钮，下方依次显示提示词和完整预览。桌面端按固定坐标布局，增减示例时需同步调整示例区高度、页脚位置和 `.stage` 高度。

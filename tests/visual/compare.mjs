@@ -70,6 +70,11 @@ async function capture(name, width, height, port) {
     if (existsSync(saved)) {
       compare(width, readFileSync(saved), await page.screenshot({ fullPage: true }), dir)
     }
+    await page.locator(root + ' .toolkit-release').evaluate((release) => {
+      const [version, date] = release.querySelectorAll('span')
+      version.textContent = 'V0.20.3'
+      date.textContent = '12-25'
+    })
     await pianoReference(page, root)
   }
   const metrics = await page
