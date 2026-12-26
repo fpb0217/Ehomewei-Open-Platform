@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="23.1" height="22.0199" viewBox="0 0 23.1 22.0199" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 415">
+<path id="Vector" d="M18.03 0.75H5.07C2.68413 0.75 0.75 2.68413 0.75 5.07C0.75 7.45588 2.68413 9.39 5.07 9.39H18.03C20.4159 9.39 22.35 7.45588 22.35 5.07C22.35 2.68413 20.4159 0.75 18.03 0.75Z" stroke-width="1.5" stroke-linejoin="round" stroke="white" stroke-opacity="0.8"/>
+<path id="Vector_2" d="M18.03 12.6299H5.07C2.68413 12.6299 0.75 14.564 0.75 16.9499C0.75 19.3358 2.68413 21.2699 5.07 21.2699H18.03C20.4159 21.2699 22.35 19.3358 22.35 16.9499C22.35 14.564 20.4159 12.6299 18.03 12.6299Z" stroke-width="1.5" stroke-linejoin="round" stroke="white" stroke-opacity="0.8"/>
+<mask id="stroke0_0_310" maskUnits="userSpaceOnUse" x="14.9487" y="1.98994" width="6" height="6" fill="black">
+<rect fill="white" x="14.9487" y="1.98994" width="6" height="6"/>
+<path d="M18.0287 6.14994C18.6252 6.14994 19.1087 5.66643 19.1087 5.06994C19.1087 4.47346 18.6252 3.98994 18.0287 3.98994C17.4323 3.98994 16.9487 4.47346 16.9487 5.06994C16.9487 5.66643 17.4323 6.14994 18.0287 6.14994Z"/>
+</mask>
+<path id="Vector_3" d="M18.0287 6.14994C18.6252 6.14994 19.1087 5.66643 19.1087 5.06994C19.1087 4.47346 18.6252 3.98994 18.0287 3.98994C17.4323 3.98994 16.9487 4.47346 16.9487 5.06994C16.9487 5.66643 17.4323 6.14994 18.0287 6.14994Z" stroke-width="2.4" stroke-linejoin="round" stroke="white" stroke-opacity="0.8" mask="url(#stroke0_0_310)"/>
+<mask id="stroke1_0_310" maskUnits="userSpaceOnUse" x="1.99022" y="13.87" width="6" height="6" fill="black">
+<rect fill="white" x="1.99022" y="13.87" width="6" height="6"/>
+<path d="M5.07022 18.03C5.6667 18.03 6.15022 17.5465 6.15022 16.95C6.15022 16.3535 5.6667 15.87 5.07022 15.87C4.47373 15.87 3.99022 16.3535 3.99022 16.95C3.99022 17.5465 4.47373 18.03 5.07022 18.03Z"/>
+</mask>
+<path id="Vector_4" d="M5.07022 18.03C5.6667 18.03 6.15022 17.5465 6.15022 16.95C6.15022 16.3535 5.6667 15.87 5.07022 15.87C4.47373 15.87 3.99022 16.3535 3.99022 16.95C3.99022 17.5465 4.47373 18.03 5.07022 18.03Z" stroke-width="2.4" stroke-linejoin="round" stroke="white" stroke-opacity="0.8" mask="url(#stroke1_0_310)"/>
+</g>
+</svg>

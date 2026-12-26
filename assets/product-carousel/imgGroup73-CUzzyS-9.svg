@@ -1,0 +1,36 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="92" height="540" viewBox="0 0 92 540" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 72">
+<path id="Vector 72" d="M46.5 24V118M46.5 142V236M46.5 260V354M46.5 378V472M46.5 496V540" stroke="url(#paint0_linear_0_80)" stroke-opacity="0.6" stroke-width="6"/>
+<g id="Frame 2147239866">
+<foreignObject x="-166" y="-200" width="424" height="424"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(100px);clip-path:url(#bgblur_0_0_80_clip_path);height:100%;width:100%"></div></foreignObject><circle id="Ellipse 7113" data-figma-bg-blur-radius="200" cx="46" cy="12" r="10.5" fill="#111111" fill-opacity="0.06" stroke="#86FFB2" stroke-width="3"/>
+<g id="Ellipse 7114" filter="url(#filter1_d_0_80)">
+<circle cx="46" cy="130" r="9" fill="#85FEB1"/>
+<circle cx="46" cy="130" r="10.5" stroke="#86FFB2" stroke-width="3"/>
+</g>
+<foreignObject x="-166" y="36" width="424" height="424"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(100px);clip-path:url(#bgblur_1_0_80_clip_path);height:100%;width:100%"></div></foreignObject><circle id="Ellipse 7115" data-figma-bg-blur-radius="200" cx="46" cy="248" r="10.5" fill="#111111" fill-opacity="0.06" stroke="#DBDBDB" stroke-width="3"/>
+<foreignObject x="-166" y="154" width="424" height="424"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(100px);clip-path:url(#bgblur_2_0_80_clip_path);height:100%;width:100%"></div></foreignObject><circle id="Ellipse 7116" data-figma-bg-blur-radius="200" cx="46" cy="366" r="10.5" fill="#111111" fill-opacity="0.06" stroke="#DBDBDB" stroke-width="3"/>
+<foreignObject x="-166" y="272" width="424" height="424"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(100px);clip-path:url(#bgblur_3_0_80_clip_path);height:100%;width:100%"></div></foreignObject><circle id="Ellipse 7116_2" data-figma-bg-blur-radius="200" cx="46" cy="484" r="10.5" fill="#111111" fill-opacity="0.06" stroke="#DBDBDB" stroke-width="3"/>
+</g>
+</g>
+<defs>
+<clipPath id="bgblur_0_0_80_clip_path" transform="translate(166 200)"><circle cx="46" cy="12" r="10.5"/>
+</clipPath><filter id="filter1_d_0_80" x="0" y="84" width="92" height="92" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feMorphology radius="2" operator="dilate" in="SourceAlpha" result="effect1_dropShadow_0_80"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="16"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.52549 0 0 0 0 1 0 0 0 0 0.698039 0 0 0 0.24 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_80"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_80" result="shape"/>
+</filter>
+<clipPath id="bgblur_1_0_80_clip_path" transform="translate(166 -36)"><circle cx="46" cy="248" r="10.5"/>
+</clipPath><clipPath id="bgblur_2_0_80_clip_path" transform="translate(166 -154)"><circle cx="46" cy="366" r="10.5"/>
+</clipPath><clipPath id="bgblur_3_0_80_clip_path" transform="translate(166 -272)"><circle cx="46" cy="484" r="10.5"/>
+</clipPath><linearGradient id="paint0_linear_0_80" x1="47" y1="24" x2="47" y2="540" gradientUnits="userSpaceOnUse">
+<stop stop-color="#86FFB2"/>
+<stop offset="0.634615" stop-color="white"/>
+</linearGradient>
+</defs>
+</svg>
