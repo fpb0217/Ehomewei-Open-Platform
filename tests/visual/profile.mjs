@@ -13,7 +13,10 @@ try {
   ]) {
     const server = await serve(directory, 0)
     try {
-      const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
+      const page = await browser.newPage({
+        locale: 'zh-CN',
+        viewport: { width: 1440, height: 900 },
+      })
       const client = await page.context().newCDPSession(page)
       await client.send('Performance.enable')
       const metrics = async () =>
