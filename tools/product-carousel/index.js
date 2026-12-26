@@ -1,7 +1,8 @@
-import { createApp, h, ref } from 'vue'
+import { createApp, h, ref, computed } from 'vue'
 import { CardGlassFrame } from '@desktop/ui'
 import { displayScheduleLocalDate } from '@desktop/contracts'
-import { setAppLocale } from '@desktop/ui/i18n'
+import { appLocale, setAppLocale, t } from '@desktop/ui/i18n'
+import { MESSAGES } from '@product-messages'
 import AiAssistantCard from '@product-desktop/components/widgets/AiAssistantCard.vue'
 import SystemSettingsSlider from '@product-desktop/components/widgets/SystemSettingsSlider.vue'
 import EditableWidget from '@product-desktop/components/component-settings/EditableWidget.vue'
@@ -14,23 +15,40 @@ import {
 } from '@product-desktop/models/quickApps'
 import './style.css'
 
-setAppLocale('zh-CN')
+const english = computed(() => appLocale.value === 'en-US')
+
+// Only the standalone preview's copy of the client dictionary is affected.
+const compactEnglish = {
+  'common.sampleTechDeptMeeting': 'Team meeting',
+  'common.sampleSubmitCompetitorAnalysis': 'Submit analysis',
+  'common.sampleAttendProductReviewMeeting': 'Product review',
+  'common.sampleReplyClientProjectEmails': 'Reply to clients',
+  'common.sampleSendCooperationInvite': 'Invite Prof. Li to collaborate',
+  'schedule.sampleClientPlanDiscussion': 'Client proposal',
+  'common.sampleGuangdongShenzhen': 'Shenzhen',
+  'common.tomorrow': 'Tmr',
+  'common.dayAfterTomorrow': 'In 2d',
+  'common.partlyCloudy': 'Cloudy',
+  'weather.lowest': 'Low ',
+  'weather.highest': 'High '
+}
+for (const [key, en] of Object.entries(compactEnglish)) MESSAGES[key].en = en
 
 const cards = [
-  ['weather', '天气'],
-  ['todo', '待办'],
-  ['browser-wide', '浏览器 三宽'],
-  ['todo-details', '待办 双宽'],
-  ['quick-apps', '快捷方式'],
-  ['music-details', '音乐 双宽'],
-  ['system-details', '系统参数 双宽'],
-  ['system-settings', '控制中心'],
-  ['stopwatch', '秒表'],
-  ['music', '音乐 单宽'],
-  ['calculator', '计算器'],
-  ['schedule-calendar', '日历'],
-  ['schedule-agenda', '日程 三宽'],
-  ['timer', '计时器']
+  ['weather', '天气', 'Weather'],
+  ['todo', '待办', 'To-do'],
+  ['browser-wide', '浏览器 三宽', 'Browser'],
+  ['todo-details', '待办 双宽', 'Task details'],
+  ['quick-apps', '快捷方式', 'Shortcuts'],
+  ['music-details', '音乐 双宽', 'Music and lyrics'],
+  ['system-details', '系统参数 双宽', 'System stats'],
+  ['system-settings', '控制中心', 'Control Center'],
+  ['stopwatch', '秒表', 'Stopwatch'],
+  ['music', '音乐 单宽', 'Music'],
+  ['calculator', '计算器', 'Calculator'],
+  ['schedule-calendar', '日历', 'Calendar'],
+  ['schedule-agenda', '日程 三宽', 'Weekly schedule'],
+  ['timer', '计时器', 'Timer']
 ]
 
 const quickAppsSlots = createDefaultQuickAppsSlots()
@@ -61,16 +79,18 @@ function scheduleExamples() {
 
 const preview = {
   setup() {
-    const readOnly = async () => { throw new Error('此处为只读组件预览') }
+    const readOnly = async () => { throw new Error('Read-only preview') }
     provideDisplayScheduleRuntime({ items: ref(scheduleExamples()), add: readOnly, delete: readOnly })
 
-    return () => h('div', { class: 'product-cards' }, cards.map(([id, name]) => {
-      const component = id === 'schedule-agenda'
+    return () => h('div', { class: 'product-cards', lang: appLocale.value }, cards.map(([id, name, enName]) => {
+      // Keep the original Chinese expanded agenda. The client's English editor preview
+      // supplies the Day / Week toolbar, dates, event titles and scrolling indicators.
+      const component = id === 'schedule-agenda' && !english.value
         ? h(CardGlassFrame, { width: AGENDA_EXPANDED_WIDTH / 2 }, {
           default: () => h(ScheduleAgendaRuntimeCard, { active: false, expanded: true, expandable: true })
         })
         : h(EditableWidget, { componentId: id, quickAppsSlots, quickAppsCatalog })
-      return h('div', { key: id, role: 'img', 'aria-label': name, 'data-card': id }, [
+      return h('div', { key: id, role: 'img', 'aria-label': english.value ? enName : name, 'data-card': id }, [
         h('div', { inert: true }, [component])
       ])
     }))
@@ -78,12 +98,11 @@ const preview = {
 }
 
 const breakpoint = matchMedia('(max-width: 700px)')
-const mounted = new WeakSet()
+const mounted = new Map()
 
 function mountPreview(element, component, className) {
   if (mounted.has(element)) return
-  mounted.add(element)
-  const shadow = element.attachShadow({ mode: 'open' })
+  const shadow = element.shadowRoot ?? element.attachShadow({ mode: 'open' })
   const stylesheet = document.createElement('link')
   stylesheet.rel = 'stylesheet'
   const styleUrl = new URL(/* @vite-ignore */ './carousel.css', import.meta.url)
@@ -91,14 +110,16 @@ function mountPreview(element, component, className) {
   stylesheet.href = styleUrl.href
   const host = document.createElement('div')
   host.className = className
-  shadow.append(stylesheet, host)
-  createApp(component).mount(host)
+  shadow.replaceChildren(stylesheet, host)
+  const app = createApp(component)
+  app.mount(host)
+  mounted.set(element, app)
 }
 
 const assistantPreview = {
   render() {
     return h(AiAssistantCard, {
-      greeting: '早上好，有什么可以帮您？',
+      greeting: english.value ? 'How can I help?' : t('assistant.goodMorningHowCanIHelp'),
       interactive: false
     })
   }
@@ -117,7 +138,7 @@ function showProductCards() {
       setup() {
         const value = ref(Number(slider.dataset.value))
         return () => h(SystemSettingsSlider, {
-          label: slider.dataset.label,
+          label: t(slider.dataset.sliderDemo === 'brightness' ? 'knob.brightness' : 'knob.volume'),
           variant: slider.dataset.sliderDemo,
           modelValue: value.value,
           'onUpdate:modelValue': (nextValue) => { value.value = nextValue }
@@ -127,5 +148,19 @@ function showProductCards() {
   }
 }
 
-breakpoint.addEventListener('change', showProductCards)
-showProductCards()
+export function mountProductPreviews(locale) {
+  setAppLocale(locale)
+  breakpoint.addEventListener('change', showProductCards)
+  showProductCards()
+  return {
+    setLocale: setAppLocale,
+    dispose() {
+      breakpoint.removeEventListener('change', showProductCards)
+      for (const [element, app] of mounted) {
+        app.unmount()
+        element.shadowRoot.replaceChildren()
+      }
+      mounted.clear()
+    }
+  }
+}

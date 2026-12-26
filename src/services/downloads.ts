@@ -9,10 +9,10 @@ const downloads: Partial<Record<ResourceId, { name: string; version: string }>> 
 
 export function download(resource: ResourceId) {
   const file = downloads[resource]
-  if (!file) return '下载文件待提供'
+  if (!file) return false
   const link = document.createElement('a')
   link.href = `/downloads/${file.name}?v=${file.version}`
   link.download = file.name
   link.click()
-  return ''
+  return true
 }

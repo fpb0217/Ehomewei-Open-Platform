@@ -4,23 +4,24 @@
 
 ## 内容修改
 
-| 位置                      | 用途                                    |
-| ------------------------- | --------------------------------------- |
-| src/content/toolkit.ts    | 工具包资源标识、展示版本、日期          |
-| src/content/prompts.ts    | 默认提示词，保留换行                    |
-| src/content/examples.ts   | 示例 ID、标题、图片、替代文本、复制内容 |
-| src/content/features.ts   | 四项能力的标题及说明，顺序与展示图对应  |
-| src/services/downloads.ts | 只维护核验过的资源地址                  |
+| 位置                      | 用途                                     |
+| ------------------------- | ---------------------------------------- |
+| src/content/messages.ts   | 中英文页面文案、控制中心、按钮和状态反馈 |
+| src/content/toolkit.ts    | 工具包资源标识、展示版本、日期           |
+| src/content/prompts.ts    | 默认提示词，保留换行                     |
+| src/content/examples.ts   | 示例 ID、标题、图片、替代文本、复制内容  |
+| src/content/features.ts   | 四项能力的标题及说明，顺序与展示图对应   |
+| src/services/downloads.ts | 只维护核验过的资源地址                   |
 
-新增示例时使用唯一 ID，单独确认图片与提示词。正文和剪贴板读取同一字符串。工具包版本、网站 package 版本和客户端提交分别维护。修改内容后检查两端实际换行、复制值和下载目标。
+新增示例时提供中英文两份文案，共用唯一 ID，单独确认图片与提示词。正文和剪贴板读取同一字符串。工具包版本、网站 package 版本和客户端提交分别维护。修改内容后检查两端实际换行、复制值和下载目标。
 
 ### 工具包
 
-导航栏和“快速配置”共用 `toolkit` 下载配置。将原包保存到 `public/downloads/Ehomewei-Card-Kit.zip`。换包时读取包内 `ehomewei-custom-card/kit-info.json`，按以下步骤核对。
+导航栏提供语言选择，“快速配置”使用 `toolkit` 下载配置。将原包保存到 `public/downloads/Ehomewei-Card-Kit.zip`。换包时读取包内 `ehomewei-custom-card/kit-info.json`，按以下步骤核对。
 
 1. 在 `src/content/toolkit.ts` 中将版本显示为 `V` 加 `kitVersion`，日期取 `exportedAt` 的月日（`MM-DD`）。在 `src/services/downloads.ts` 中用不带 `V` 的版本作为下载地址的缓存参数。
 2. 核验原包后，更新 `tests/unit/site.spec.ts` 中的 SHA-256、`tests/e2e/home.spec.ts` 中的下载和展示预期、`tests/visual/compare.mjs` 中的对照页文案。保留原版快照及哈希清单。
-3. 在桌面和移动布局下验证两个入口下载的文件名和内容。同步核对 README 和[发布前检查](release.md)中的版本与日期。
+3. 在桌面和移动布局中分别用中文、英文验证下载文件名和内容。同步核对 README 和[发布前检查](release.md)中的版本与日期。
 
 ### 模拟钢琴
 
@@ -34,4 +35,4 @@
 
 分别使用 `pnpm format:check`、`pnpm lint`、`pnpm typecheck`、`pnpm test:unit`。浏览器测试使用 `pnpm test:dev` 和构建后的 `pnpm test:e2e`。ESLint 零警告，格式例外限于静态资产、继承的 CSS、原始绘图素材与工具。执行 `pnpm check:precommit` 前安装 Playwright 浏览器。
 
-GitHub Actions 在 push 和 pull_request 时以只读权限运行完整检查。失败时上传测试与截图证据，不部署。Linux 和 Windows 各自在相同环境中渲染原版与当前版。
+GitHub Actions 在 push 和 pull_request 时以只读权限运行完整检查。失败时上传测试与截图证据，不部署。CI 在 Ubuntu 上运行，本地 Windows 还会额外检查 Edge。视觉对照在同一环境中渲染原版与当前版。

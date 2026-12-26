@@ -38,3 +38,15 @@
 .product-slider-preview button {
   touch-action: none;
 }
+
+/* Reserve a little space between the English condition and forecast icon. */
+.product-cards[lang="en-US"] .weather-widget__day p {
+  font-size: 9px;
+  gap: 3px;
+}
+.product-cards[lang="en-US"] .weather-widget__day p > span:first-child {
+  width: 24px;
+}
+.product-cards[lang="en-US"] .weather-widget__day-icon {
+  margin-left: 3px;
+}

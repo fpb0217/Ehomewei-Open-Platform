@@ -1,13 +1,14 @@
 <script setup lang="ts">
-import { defaultPrompt } from '../content/prompts'
-defineProps<{ mobile?: boolean }>()
 import { useActions } from '../composables/useActions'
+import { useLocale } from '../composables/useLocale'
+defineProps<{ mobile?: boolean }>()
 const { copy } = useActions()
+const { labels } = useLocale()
 </script>
 <template>
   <template v-if="mobile"
     ><section
-      ><h2>提示词<br />在你熟悉的工具中继续</h2
+      ><h2>{{ labels.prompts }}<br />{{ labels.tools }}</h2
       ><div class="platforms"
         ><img src="/assets/5134-34516.png" alt="" /><img src="/assets/5134-34517.svg" alt="" /><img
           class="deepseek-icon"
@@ -16,17 +17,17 @@ const { copy } = useActions()
           src="/assets/5134-34522.png"
           alt="" /><img src="/assets/5134-34523.svg" alt="" /></div
       ><div class="prompt-panel">
-        <p class="prompt-body" data-prompt>{{ defaultPrompt }}</p>
+        <p class="prompt-body" data-prompt>{{ labels.defaultPrompt }}</p>
         <div class="prompt-actions">
           <button
             class="pill pointer-glow pill-white"
             type="button"
             data-action="copy"
-            @click="copy(defaultPrompt)"
-            ><span>复制提示词</span></button
+            @click="copy(labels.defaultPrompt)"
+            ><span>{{ labels.copyPrompt }}</span></button
           >
-          <span>粘贴到 AI → 生成文件</span>
-          <span class="prompt-hint">可直接复制到 AI 工具中，也可以按自己的想法改写</span>
+          <span>{{ labels.paste }}</span>
+          <span class="prompt-hint">{{ labels.hint }}</span>
         </div>
       </div></section
     ></template
@@ -56,7 +57,7 @@ const { copy } = useActions()
             color: rgba(255, 255, 255, 1);
             white-space: pre;
           "
-          >提示词</h2
+          >{{ labels.prompts }}</h2
         ><h2
           id="n5134-34513"
           class="node txt"
@@ -73,7 +74,7 @@ const { copy } = useActions()
             color: rgba(255, 255, 255, 1);
             white-space: pre;
           "
-          >在你熟悉的工具中继续</h2
+          >{{ labels.tools }}</h2
         ></div
       ><div
         class="node"
@@ -118,17 +119,17 @@ const { copy } = useActions()
           alt=""
           style="left: 360px; top: 0px; width: 56px; height: 56px" /></div
       ><div class="prompt-panel">
-        <p class="prompt-body" data-prompt>{{ defaultPrompt }}</p>
+        <p class="prompt-body" data-prompt>{{ labels.defaultPrompt }}</p>
         <div class="prompt-actions">
           <button
             class="pill pointer-glow pill-white"
             type="button"
             data-action="copy"
-            @click="copy(defaultPrompt)"
-            ><span>复制提示词</span></button
+            @click="copy(labels.defaultPrompt)"
+            ><span>{{ labels.copyPrompt }}</span></button
           >
-          <span>粘贴到 AI → 生成文件</span>
-          <span class="prompt-hint">可直接复制到 AI 工具中，也可以按自己的想法改写</span>
+          <span>{{ labels.paste }}</span>
+          <span class="prompt-hint">{{ labels.hint }}</span>
         </div>
       </div></section
     ></template

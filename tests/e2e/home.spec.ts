@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
+test.use({ locale: 'zh-CN' })
 test.beforeEach(async ({ page, browserName }, info) => {
   const errors: string[] = []
   // Windows WebKit emits this once on the unmodified page when crossing 700px.
@@ -39,7 +40,7 @@ test('desktop, breakpoint and mobile actions', async ({ page }) => {
   )
   await page.goto('/')
   const original = process.env.ORIGINAL === '1'
-  await expect(page.locator('[data-action=download]')).toHaveCount(original ? 7 : 5)
+  await expect(page.locator('[data-action=download]')).toHaveCount(original ? 7 : 4)
   await expect(page.locator('[data-action=copy]')).toHaveCount(original ? 6 : 4)
   await expect(page.locator('[data-action=setup]')).toHaveCount(2)
   for (const width of [1440, 390]) {
@@ -61,10 +62,9 @@ test('desktop, breakpoint and mobile actions', async ({ page }) => {
       }
     } else {
       const kitButtons = page.getByRole('button', { name: '下载工具包', exact: true })
-      await expect(kitButtons).toHaveCount(2)
+      await expect(kitButtons).toHaveCount(1)
       for (const [button, name, version] of [
-        [kitButtons.first(), 'Ehomewei-Card-Kit.zip', '0.20.3'],
-        [kitButtons.last(), 'Ehomewei-Card-Kit.zip', '0.20.3'],
+        [kitButtons, 'Ehomewei-Card-Kit.zip', '0.20.3'],
         [root.getByRole('button', { name: '下载组件 ZIP' }), 'DIY_piano.zip', '1.0.0'],
       ] as const) {
         const pending = page.waitForEvent('download')
@@ -131,4 +131,125 @@ test('motion, pointer effects, controls and clipboard fallback', async ({ page }
   await page.reload()
   await expect(pause).toHaveText('播放')
   await expect(root.locator('.product-carousel-mount')).toHaveCount(2)
+})
+
+test.describe('language selection', () => {
+  test.skip(process.env.ORIGINAL === '1', 'The original page was Chinese only.')
+  test.use({ locale: 'en-US' })
+  for (const width of [1440, 390]) {
+    test('localizes all previews and copied prompts at ' + width, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      await page.setViewportSize({ width, height: 900 })
+      await page.addInitScript(() => {
+        Object.defineProperty(navigator, 'clipboard', {
+          value: {
+            writeText: async (text: string) => {
+              document.body.dataset.copied = text
+            },
+          },
+        })
+      })
+      await page.goto('/')
+      const selector = page.getByRole('combobox')
+      const root = page.locator(width > 700 ? '.stage' : '.mobile')
+      const toggle = root.locator('.control-demo-toggle').first()
+      await expect(page.locator('#language-list [role=option]')).toHaveText(['中文', 'English'])
+      await expect(page.locator('.site-nav [data-action=download]')).toHaveCount(0)
+      async function checkMenu() {
+        await expect(page.getByRole('listbox')).toBeVisible()
+        const [button, menu] = await page
+          .locator('.language-trigger, .language-menu')
+          .evaluateAll((nodes) =>
+            nodes.map((node) => {
+              const { left, right } = node.getBoundingClientRect()
+              const { backgroundColor, backgroundImage, boxShadow, color, backdropFilter } =
+                getComputedStyle(node)
+              return {
+                left,
+                right,
+                backgroundColor,
+                backgroundImage,
+                boxShadow,
+                color,
+                backdropFilter,
+              }
+            }),
+          )
+        expect(menu).toEqual(button)
+      }
+      await expect(selector).toHaveText('English')
+      await selector.click()
+      await checkMenu()
+      await page.mouse.click(8, 200)
+      await expect(selector).toHaveAttribute('aria-expanded', 'false')
+      await expect(page).toHaveTitle('EHOMEWEI · Custom Widget Platform')
+      await expect(root.locator('[data-card]')).toHaveCount(28)
+      const agenda = root.locator('[data-card=schedule-agenda]').first()
+      await expect(agenda.locator('.schedule-page-agenda__tab')).toHaveText(['Day', 'Week'])
+      await expect(agenda.locator('.schedule-page-agenda__add')).toHaveText('Add Schedule')
+      // WebKit can serialize 14px as 14.000001px under the mobile carousel's zoom.
+      await expect
+        .poll(() =>
+          agenda
+            .locator('.schedule-page-agenda__add')
+            .evaluate((el) => parseFloat(getComputedStyle(el).paddingLeft)),
+        )
+        .toBeCloseTo(14, 4)
+      await expect(agenda).toContainText('Code Review')
+      await expect(root.locator('.product-assistant-preview')).toContainText('How can I help?')
+      await expect(root.locator('.product-slider-preview')).toHaveText(['Brightness', 'Volume'])
+      await expect(root.locator('.feature-copy h3')).toHaveText([
+        'Widget design',
+        'Built-in data',
+        'Network access',
+        'System controls',
+      ])
+      await expect(root.locator('.data-preview')).toContainText('About & Support')
+      await toggle.click()
+      await expect(toggle.locator('small')).toHaveText('Off')
+      await selector.click()
+      await checkMenu()
+      await expect(page.getByRole('option', { selected: true })).toHaveText('English')
+      await page.getByRole('option', { name: '中文' }).click()
+      await expect(selector).toHaveAttribute('aria-expanded', 'false')
+      await expect(toggle.locator('small')).toHaveText('关闭')
+      await expect(root.locator('.product-slider-preview')).toHaveText(['亮度', '音量'])
+      await expect(root.locator('[data-card=schedule-agenda]').first()).toContainText('代码审查')
+      await page.reload()
+      await expect(selector).toHaveText('中文')
+      await expect(root.locator('.product-carousel-mount')).toHaveCount(2)
+      await selector.press('Enter')
+      await selector.press('Escape')
+      await expect(page.getByRole('listbox')).toBeHidden()
+      await selector.press('Space')
+      await selector.press('ArrowDown')
+      await selector.press('Enter')
+      await expect(page.locator('html')).toHaveAttribute('lang', 'en-US')
+      await expect(root.locator('[data-card=todo]').first()).toContainText('Team meeting')
+      await expect(root.locator('.product-slider-preview')).toHaveText(['Brightness', 'Volume'])
+      const untranslated = await root.evaluate((el) => {
+        const roots = [el, ...Array.from(el.querySelectorAll('*'), (node) => node.shadowRoot)]
+        return roots
+          .flatMap((r) =>
+            Array.from(r?.querySelectorAll('*:not(style,script)') ?? []).flatMap((node) => [
+              ...Array.from(node.childNodes, (child) =>
+                child.nodeType === Node.TEXT_NODE ? child.textContent : '',
+              ),
+              ...['aria-label', 'alt', 'placeholder', 'title'].map((attr) =>
+                node.getAttribute(attr),
+              ),
+            ]),
+          )
+          .filter((text) => text && /\p{Script=Han}/u.test(text))
+      })
+      expect(untranslated).toEqual([])
+      for (const panel of ['.prompt-panel', '.example']) {
+        const prompt = (await root.locator(panel + ' [data-prompt]').textContent())!
+        expect(prompt).toContain(panel === '.example' ? 'DIY_piano.zip' : 'Shanghai')
+        await root.locator(panel + ' [data-action=copy]').click()
+        await expect(page.locator('body')).toHaveAttribute('data-copied', prompt)
+        await expect(page.locator('.toast')).toHaveText('Prompt copied')
+      }
+    })
+  }
 })

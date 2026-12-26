@@ -76,6 +76,25 @@ async function capture(name, width, height, port) {
       date.textContent = '12-25'
     })
     await pianoReference(page, root)
+    // Only the reference gets the expected replacement for the old download button.
+    await page.locator('.site-nav-download').evaluate((button) => {
+      button.outerHTML =
+        '<button class="language-reference"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span>中文</span><svg viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg></button>'
+    })
+    await page.addStyleTag({
+      content: `
+      .language-reference {display:grid;grid-template-columns:20px 1fr 16px;align-items:center;width:150px;height:46px;padding:0 19px;font-weight:500;border-radius:100px;
+        color: white; background: linear-gradient(155deg, rgb(255 255 255 / 15%), rgb(255 255 255 / 7%)), rgb(21 30 44 / 48%);
+        backdrop-filter: blur(24px) saturate(135%);
+        box-shadow: inset 0 1px 0 rgb(255 255 255 / 18%), inset 0 0 0 1px rgb(255 255 255 / 9%), 0 6px 22px rgb(0 0 0 / 14%); }
+      .language-reference svg {width:100%;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+      @media(max-width:700px) {
+        /* Exclude only the offscreen horizontal extent of the original mobile glow. */
+        .mobile {overflow-x:clip}
+        .language-reference {width:120px;height:40px;grid-template-columns:17px 1fr 14px;padding:0 14px;font-size:14px}
+      }
+    `,
+    })
   }
   const metrics = await page
     .locator(

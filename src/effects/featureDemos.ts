@@ -338,11 +338,6 @@ export function controlTiles(signal: AbortSignal) {
           press()
           release()
         }
-        if (!button.hasAttribute('aria-pressed')) return
-        const enabled = button.getAttribute('aria-pressed') !== 'true'
-        button.setAttribute('aria-pressed', String(enabled))
-        button.querySelector<HTMLElement>('.control-demo-icon')!.classList.toggle('on', enabled)
-        button.querySelector<HTMLElement>('small')!.textContent = enabled ? '开启' : '关闭'
       },
       { signal },
     )

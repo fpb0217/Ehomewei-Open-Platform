@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import type { Example } from '../content/examples'
-defineProps<{ example: Example }>()
 import { useActions } from '../composables/useActions'
+import { useLocale } from '../composables/useLocale'
+defineProps<{ example: Example }>()
 const { copy, requestDownload } = useActions()
+const { labels } = useLocale()
 </script>
 <template>
   <article class="example" :class="{ 'example--stacked': example.layout === 'stacked' }">
@@ -16,7 +18,7 @@ const { copy, requestDownload } = useActions()
           type="button"
           data-action="copy"
           @click="copy(example.prompt)"
-          ><span>复制示例提示词</span></button
+          ><span>{{ labels.copyExample }}</span></button
         >
         <button
           class="pill pointer-glow pill-white"
@@ -24,7 +26,7 @@ const { copy, requestDownload } = useActions()
           data-action="download"
           @click="requestDownload(example.id)"
           :data-resource="example.id"
-          ><span>下载组件 ZIP</span></button
+          ><span>{{ labels.downloadZip }}</span></button
         >
       </div>
     </div>

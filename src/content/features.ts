@@ -17,3 +17,24 @@ export const features = [
     description: '组件可以通过工具调用系统和设备能力，例如调节音量、打开应用、录音和获取屏幕截图。',
   },
 ] as const
+
+export const englishFeatures = [
+  {
+    title: 'Widget design',
+    description:
+      'Style your widgets with frosted glass, textures and light or dark themes that match the system.',
+  },
+  {
+    title: 'Built-in data',
+    description: 'Bring lyrics, weather, tasks and calendar events into your widgets.',
+  },
+  {
+    title: 'Network access',
+    description: 'Connect to public APIs, devices on your network and services on your computer.',
+  },
+  {
+    title: 'System controls',
+    description:
+      'Adjust the volume, launch apps, record audio or take screenshots from your widget.',
+  },
+] as const

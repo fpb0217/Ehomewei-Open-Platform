@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { toolkit } from '../content/toolkit'
-defineProps<{ mobile?: boolean }>()
 import { useActions } from '../composables/useActions'
+import { useLocale } from '../composables/useLocale'
+defineProps<{ mobile?: boolean }>()
 const { requestDownload } = useActions()
+const { labels } = useLocale()
 </script>
 <template>
   <template v-if="mobile"
@@ -15,7 +17,8 @@ const { requestDownload } = useActions()
         height="1404"
       />
       <h2 class="toolkit-title" id="mobile-toolkit-title"
-        ><span>快速配置</span><span>官方工具包</span></h2
+        ><span>{{ labels.quickSetup }}</span
+        ><span>{{ labels.kit }}</span></h2
       >
       <span class="toolkit-icon" aria-hidden="true">
         <img
@@ -55,7 +58,8 @@ const { requestDownload } = useActions()
         />
       </span>
       <p class="toolkit-copy"
-        ><span>在 AI 工具中上传该工具包</span><span>一键制作可导入 EHOMEWEI 的自定义组件</span></p
+        ><span>{{ labels.upload }}</span
+        ><span>{{ labels.build }}</span></p
       >
       <div class="toolkit-actions">
         <span class="magnetic-button-area"
@@ -66,8 +70,7 @@ const { requestDownload } = useActions()
             @click="requestDownload(toolkit.id)"
             :data-resource="toolkit.id"
           >
-            <span>下载工具包</span
-            ><span class="magnetic-button-icon"
+            <span>{{ labels.download }}</span><span class="magnetic-button-icon"
               ><img
                 src="/assets/figma-update/toolkit-arrow-download.svg"
                 alt=""
@@ -96,7 +99,10 @@ const { requestDownload } = useActions()
           width="1686"
           height="1404"
         />
-        <h2 class="toolkit-title" id="n5130-34194"><span>快速配置</span><span>官方工具包</span></h2>
+        <h2 class="toolkit-title" id="n5130-34194"
+          ><span>{{ labels.quickSetup }}</span
+          ><span>{{ labels.kit }}</span></h2
+        >
         <span class="toolkit-icon" aria-hidden="true">
           <img
             src="/assets/figma-update/toolkit-box-spine.svg"
@@ -135,7 +141,8 @@ const { requestDownload } = useActions()
           />
         </span>
         <p class="toolkit-copy"
-          ><span>在 AI 工具中上传该工具包</span><span>一键制作可导入 EHOMEWEI 的自定义组件</span></p
+          ><span>{{ labels.upload }}</span
+          ><span>{{ labels.build }}</span></p
         >
         <div class="toolkit-actions">
           <span class="magnetic-button-area"
@@ -147,8 +154,7 @@ const { requestDownload } = useActions()
               @click="requestDownload(toolkit.id)"
               :data-resource="toolkit.id"
             >
-              <span>下载工具包</span
-              ><span class="magnetic-button-icon"
+              <span>{{ labels.download }}</span><span class="magnetic-button-icon"
                 ><img
                   src="/assets/figma-update/toolkit-arrow-download.svg"
                   alt=""

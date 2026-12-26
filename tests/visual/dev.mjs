@@ -16,6 +16,9 @@ try {
   page.on('pageerror', (e) => errors.push(e.message))
   await page.goto(base)
   await page.waitForSelector('.mobile .product-carousel-mount', { state: 'attached' })
+  await page.getByRole('combobox').tap()
+  await page.getByRole('option', { name: '中文' }).tap()
+  assert.equal(await page.getByRole('combobox').innerText(), '中文')
   await page.locator('.mobile .hero-setup').tap()
   await page.waitForTimeout(1600)
   assert.ok(
@@ -29,7 +32,7 @@ try {
   assert.equal(file.suggestedFilename(), 'Ehomewei-Card-Kit.zip')
   assert.equal(await file.failure(), null)
   await page.close()
-  // Isolate the host application lifecycle from the document-scoped binary preview.
+  // Exercise the site and preview lifecycle together.
   const harness = await browser.newPage()
   harness.on('pageerror', (e) => errors.push(e.message))
   await harness.route('**/lifecycle', (route) =>
@@ -46,9 +49,15 @@ try {
     for (let i = 0; i < 4; i++) {
       const app = createApp(App)
       app.mount(document.body)
-      await new Promise((resolve) => requestAnimationFrame(resolve))
+      const host = document.querySelector('.stage .set')
+      const deadline = performance.now() + 5000
+      do {
+        await new Promise((resolve) => requestAnimationFrame(resolve))
+      } while (!host.shadowRoot && performance.now() < deadline)
+      if (!host.shadowRoot?.querySelector('.product-cards')) throw new Error('Preview missing')
       counts.push(document.querySelectorAll('canvas').length)
       app.unmount()
+      if (host.shadowRoot.childElementCount) throw new Error('Preview still mounted')
       window.dispatchEvent(new Event('resize'))
       counts.push(document.querySelectorAll('canvas').length)
     }

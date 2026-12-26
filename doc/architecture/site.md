@@ -10,4 +10,6 @@ App 组合 Hero、功能展示、工具包、提示词、示例和页脚。桌�
 
 下载按钮通过带 `download` 属性的同源链接请求静态 ZIP，地址中的版本参数用于区分缓存。浏览器负责下载和保存，页面不申请本地文件读写权限。
 
-产品轮播模块在页面挂载后按文档加载一次，按断点选择 .stage 或 .mobile。它也负责助手和滑块的只读预览。它自带 Vue 运行时、WeakSet 去重、媒体查询监听和 Shadow DOM 样式，生命周期随整份文档结束。主站不改写其内部节点。修改预览宿主结构后应整页刷新，未来增加客户端路由前需要给预览包补充显式挂载、卸载接口。
+useLocale 通过 Vue 注入语言状态，更新文档语言和标题。首次访问按 navigator.language 选择英文或中文，手动选择保存在 localStorage 的 ehomewei.platform.locale 中。存储不可用时仅在当前页切换。提示和控制中心开关由 Vue 根据当前状态重新显示，无需重载页面。
+
+页面挂载后，useLocale 通过绝对 URL 动态导入静态预览模块。mountProductPreviews 按 700px 断点选择 .stage 或 .mobile，维护两组轮播、助手和滑块的 Shadow DOM。模块使用独立的 Vue 运行时，setLocale 调用客户端的 setAppLocale。站点卸载时 dispose 解除媒体查询监听并卸载各个预览，延迟完成的导入不会重新挂载。

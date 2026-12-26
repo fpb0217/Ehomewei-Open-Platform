@@ -1,10 +1,14 @@
+<script setup lang="ts">
+import { useLocale } from '../composables/useLocale'
+const { labels } = useLocale()
+</script>
 <template>
   <div class="ai-logo-track"
     ><div class="ai-logo-set">
       <span class="ai-logo ai-logo-web"
         ><img
           src="/assets/feature/ai-web.webp"
-          alt="智谱清言"
+          :alt="labels.glm"
           width="72"
           height="72"
           draggable="false"
@@ -20,7 +24,7 @@
       <span class="ai-logo ai-logo-doubao"
         ><img
           src="/assets/feature/ai-doubao.webp"
-          alt="豆包"
+          :alt="labels.doubao"
           width="72"
           height="72"
           draggable="false"
@@ -52,7 +56,7 @@
       <span class="ai-logo ai-logo-qianwen"
         ><img
           src="/assets/feature/ai-qianwen.webp"
-          alt="千问"
+          :alt="labels.qwen"
           width="72"
           height="72"
           draggable="false"

@@ -21,9 +21,21 @@ await build({
   base: './',
   publicDir: false,
   plugins: config.plugins.filter((plugin) => plugin.name === 'vite:vue'),
+  // The document's html element is outside each preview's shadow root.
+  css: {
+    postcss: {
+      plugins: [{
+        postcssPlugin: 'preview-locale',
+        Rule(rule) {
+          rule.selector = rule.selector.replace(/\bhtml(?=(?::is\()?\[lang=)/g, '.product-cards')
+        }
+      }]
+    }
+  },
   resolve: {
     alias: [
       ...config.resolve.alias,
+      { find: '@product-messages', replacement: resolve(product, 'packages/ui/src/i18n/messages.ts') },
       { find: '@product-display', replacement: resolve(display, 'src') },
       { find: '@product-desktop', replacement: desktop },
       { find: 'vue', replacement: requireFromDisplay.resolve('vue/dist/vue.runtime.esm-bundler.js') },
@@ -39,6 +51,7 @@ await build({
     cssCodeSplit: false,
     assetsInlineLimit: 0,
     rollupOptions: {
+      preserveEntrySignatures: 'strict',
       input: resolve(site, 'tools/product-carousel/index.js'),
       output: {
         entryFileNames: 'carousel.js',

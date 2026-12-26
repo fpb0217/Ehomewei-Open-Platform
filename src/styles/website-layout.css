@@ -43,34 +43,78 @@
   text-decoration: none;
 }
 
-.site-nav-download {
+.site-language {
+  position: relative;
+  --language-inset: 19px;
+  --chevron-size: 16px;
+  --option-fill: rgb(255 255 255 / 14%);
+  -webkit-tap-highlight-color: transparent;
+}
+.site-nav.is-scrolled .site-language { --option-fill: rgb(0 0 0 / 7%) }
+.site-language svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.language-trigger {
+  display: grid;
+  grid-template-columns: 20px 1fr var(--chevron-size);
+  align-items: center;
+  width: 150px;
+  height: 46px;
+  padding: 0 var(--language-inset);
+  font-weight: 500;
+  border-radius: 100px;
+  transition: filter 160ms ease;
+}
+.language-trigger, .language-menu {
+  color: white;
+  background: linear-gradient(155deg, rgb(255 255 255 / 15%), rgb(255 255 255 / 7%)), rgb(21 30 44 / 48%);
+  backdrop-filter: blur(24px) saturate(135%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 18%), inset 0 0 0 1px rgb(255 255 255 / 9%), 0 6px 22px rgb(0 0 0 / 14%);
+}
+.site-nav.is-scrolled :is(.language-trigger, .language-menu) {
+  background: #fff;
+  color: #111;
+  box-shadow: 0 6px 22px rgb(0 0 0 / 16%);
+}
+.language-globe { width: 100% }
+.language-chevron { width: 100%; transition: transform 180ms ease }
+.language-trigger[aria-expanded=true] .language-chevron { transform: rotate(180deg) }
+.language-trigger:hover[aria-expanded=false] { filter: brightness(1.12) }
+.language-trigger:focus-visible { outline: 2px solid #a5cbff; outline-offset: 3px }
+.language-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  inset-inline: 0;
+  display: grid;
+  gap: 2px;
+  padding: 6px;
+  border-radius: 23px;
+  animation: language-open 170ms cubic-bezier(.2,.8,.25,1);
+}
+.language-menu [role=option] {
   display: flex;
   align-items: center;
-  gap: 12px;
-  height: 46px;
-  padding: 0 36px 0 40px;
-  border-radius: 100px;
-  background: rgb(255 255 255 / 10%);
-  color: #fff;
-  white-space: nowrap;
-  box-shadow: none;
-  transition: background-color 220ms ease, color 220ms ease;
+  justify-content: space-between;
+  height: 44px;
+  padding: 0 calc(var(--language-inset) - 6px);
+  border-radius: 17px;
+  font-size: 17px;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 140ms ease;
 }
-
-.site-nav.is-scrolled .site-nav-download {
-  background: #fff;
-  color: #0a0a0a;
-  box-shadow: 0 0 32px rgb(0 0 0 / 25%);
+.language-menu [aria-selected=true] { font-weight: 500 }
+.language-menu svg { width: var(--chevron-size); stroke-width: 2.3 }
+.language-menu .is-active { background: var(--option-fill) }
+.language-menu [role=option]:active { opacity: .72 }
+@keyframes language-open {
+  from { opacity: 0; transform: translateY(-4px) }
+  to { opacity: 1; transform: none }
 }
-.site-nav-icon { display: grid }
-.site-nav-icon img {
-  grid-area: 1 / 1;
-  display: block;
-  transition: opacity 220ms ease;
-}
-.site-nav-icon img:last-child,
-.site-nav.is-scrolled .site-nav-icon img:first-child { opacity: 0 }
-.site-nav.is-scrolled .site-nav-icon img:last-child { opacity: 1 }
 
 .hero-copy {
   top: 300px;
@@ -366,7 +410,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-nav, .site-nav-download, .site-nav-icon img,
+  .language-menu { animation: none }
+  .site-nav, .language-trigger, .language-chevron, .language-menu [role=option],
   .feature, .feature::before, .prompt-panel, .example, .control-demo-tile,
   .control-demo-tile::before { transition: none }
   :is(.feature, .prompt-panel, .example):hover, .control-demo-tile.is-hovered { scale: 1 }
@@ -570,7 +615,12 @@
   .site-nav { zoom: 1; top: 8px; height: 50px }
   .site-nav.is-scrolled { padding-inline: 15px 5px }
   .site-brand { font-size: 16px }
-  .site-nav-download { height: 40px; padding: 0 15px; gap: 8px; font-size: 14px }
+  .site-language { --language-inset: 14px; --chevron-size: 14px }
+  .language-trigger { width: 120px; height: 40px; grid-template-columns: 17px 1fr var(--chevron-size); font-size: 14px }
+  .language-menu { top: calc(100% + 8px); border-radius: 20px }
+  .language-menu [role=option] { font-size: 15px }
+  /* Keep the oversized toolkit glow out of mobile browsers’ layout viewport. */
+  .mobile { overflow-x: clip }
   .mobile .intro { padding-top: 94px }
   .mobile .toolkit-glow { top: 50%; transform: translate(-50%, -50%) scale(.56) }
   .mobile .intro .hero-brand { font-size: clamp(40px, 10vw, 64px); line-height: 1 }
@@ -602,3 +652,13 @@
   .footer-row strong { font-size: 18px }
   .footer-legal { flex-basis: 100% }
 }
+
+/* Keep the original fixed desktop title slots centered in English. */
+html:lang(en) #n5134-34433 h2 { left: 50% !important; width: max-content !important; transform: translateX(-50%) }
+html:lang(en) .control-demo-action { font-size: 12px }
+html:lang(en) .control-demo-toggle { white-space: nowrap }
+html:lang(en) .magnetic-button { gap: 25px; padding-left: 50px }
+html:lang(en) .mobile .magnetic-button { gap: 16px; padding-left: 25px }
+html:lang(en) .mobile .prompt-actions .pill { padding-inline: 12px }
+html:lang(en) .mobile .footer-title { font-size: clamp(12px, 3.6vw, 15px) }
+html:lang(en) .mobile .prompt-actions { column-gap: 8px }

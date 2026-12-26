@@ -10,9 +10,11 @@ import SiteFooter from './components/SiteFooter.vue'
 import { useLayout } from './composables/useLayout'
 import { useEffects } from './composables/useEffects'
 import { provideActions } from './composables/useActions'
+import { provideLocale } from './composables/useLocale'
+const locale = provideLocale()
 useLayout()
 useEffects()
-const message = provideActions()
+const message = provideActions(locale)
 </script>
 <template>
   <VisualFilters /><SiteHeader />
