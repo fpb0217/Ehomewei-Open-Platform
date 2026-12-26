@@ -76,6 +76,22 @@ async function capture(name, width, height, port) {
       date.textContent = '12-25'
     })
     await pianoReference(page, root)
+    // Apply the approved page background only after checking the archived original.
+    await page.addStyleTag({
+      content: `
+        body {
+          background:
+            radial-gradient(ellipse 78% 22% at 6% 32%, #204a7e99, transparent),
+            radial-gradient(ellipse 85% 24% at 96% 60%, #28568680, transparent),
+            radial-gradient(ellipse 80% 23% at 12% 91%, #204a7e80, transparent),
+            #050912;
+        }
+        #n5130-31853 { --fade: linear-gradient(#000 82%, transparent) }
+        .mobile .intro { --fade: linear-gradient(#000 calc(100% - 76px), transparent) }
+        #n5130-31853, .mobile .intro { background: var(--fade) }
+        .hero-fluid { mask-image: var(--fade) }
+      `,
+    })
     // Only the reference gets the expected replacement for the old download button.
     await page.locator('.site-nav-download').evaluate((button) => {
       button.outerHTML =

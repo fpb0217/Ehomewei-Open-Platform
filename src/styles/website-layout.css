@@ -1,3 +1,49 @@
+/* Keep the light full-width even when the desktop stage reaches its zoom cap. */
+body {
+  background:
+    radial-gradient(ellipse 78% 22% at 6% 32%, #204a7e99, transparent),
+    radial-gradient(ellipse 85% 24% at 96% 60%, #28568680, transparent),
+    radial-gradient(ellipse 80% 23% at 12% 91%, #204a7e80, transparent),
+    #050912;
+}
+
+/* Mask only the canvas so the carousel glass keeps its original backdrop. */
+#n5130-31853 { --fade-start: 82% }
+.mobile .intro { --fade-start: calc(100% - 76px) }
+#n5130-31853, .mobile .intro {
+  --hero-fade: linear-gradient(#000 var(--fade-start), transparent);
+  background: var(--hero-fade);
+}
+.hero-fluid { mask-image: var(--hero-fade) }
+
+/* Move two viewport-sized pools of light independently behind the content. */
+@media (prefers-reduced-motion: no-preference) {
+  body { isolation: isolate }
+  body::before,
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse closest-side, var(--light-color), transparent);
+    animation: page-light 20s ease-in-out infinite;
+  }
+  body::before { --light-color: rgb(51 111 182 / 32%) }
+  body::after {
+    --light-color: rgb(147 171 197 / 16%);
+    animation-duration: 27s;
+    animation-delay: -13s;
+    animation-direction: reverse;
+  }
+}
+@keyframes page-light {
+  0%, 100% { transform: translate(-35%, -22%) rotate(-24deg) scale(1.5, .85) }
+  26% { transform: translate(14%, -30%) rotate(12deg) scale(1.3, 1.1) }
+  53% { transform: translate(39%, 16%) rotate(-32deg) scale(1.5, .75) }
+  78% { transform: translate(-20%, 32%) rotate(18deg) scale(1.2, 1.15) }
+}
+
 .site-nav {
   position: fixed;
   z-index: 5;

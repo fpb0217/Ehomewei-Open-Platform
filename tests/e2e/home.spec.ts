@@ -133,6 +133,21 @@ test('motion, pointer effects, controls and clipboard fallback', async ({ page }
   await expect(root.locator('.product-carousel-mount')).toHaveCount(2)
 })
 
+test('page lighting moves below the hero and respects reduced motion', async ({ page }) => {
+  test.skip(process.env.ORIGINAL === '1', 'The original page only animated the hero.')
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/')
+  await page.locator('.stage .site-footer').scrollIntoViewIfNeeded()
+  const lights = () =>
+    page.evaluate(() =>
+      ['::before', '::after'].map((layer) => getComputedStyle(document.body, layer).transform),
+    )
+  const initial = await lights()
+  await expect.poll(lights).not.toEqual(initial)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect.poll(lights).toEqual(['none', 'none'])
+})
+
 test.describe('language selection', () => {
   test.skip(process.env.ORIGINAL === '1', 'The original page was Chinese only.')
   test.use({ locale: 'en-US' })
